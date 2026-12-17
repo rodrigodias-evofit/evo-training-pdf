@@ -14,6 +14,7 @@ COPY src ./src
 COPY assets ./assets
 COPY tests ./tests
 COPY scripts ./scripts
+COPY contract ./contract
 # Este valor serve só para teste e não protege nada. Em execução real, a variável vem do ambiente.
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH=/app/src PDF_SHARED_SECRET=troque-no-ambiente-de-teste-com-32-bytes-ou-mais
 CMD ["python", "-m", "pytest", "-q", "/app/tests"]
