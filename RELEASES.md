@@ -1,0 +1,15 @@
+# Versões
+
+## v0.1.0 | 17/12/2026 | Sprint 0, fundação
+
+**Entrou**
+- Serviço sem acesso à rede, com pedido assinado, `/healthz`, fontes próprias e medida de folga da página.
+- As rotas de geração respondem `501` até a v0.4.0.
+
+**Testes:** 115 testes em contêiner sem rede. `scripts/verificar` terminou sem erro.
+
+**Sem teste ou com limite conhecido**
+- O arquivo de integração contínua não rodou no GitHub.
+- O serviço precisa rodar com um processo só, porque o registro de pedidos repetidos fica na memória.
+
+**Como voltar:** Primeira versão: não há anterior.
