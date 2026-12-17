@@ -1,5 +1,14 @@
 # Versões
 
+## v0.3.0 | 17/12/2026 | Sprint 2, método, ficha e autorizações
+
+**Entrou**
+- Nada mudou neste repositório. A etiqueta marca o conjunto do sprint 2.
+
+**Testes:** os mesmos 171 da v0.2.0.
+
+**Como voltar:** Coloque a imagem da v0.2.0.
+
 ## v0.2.0 | 17/12/2026 | Sprint 1, acesso e equipes
 
 **Entrou**
