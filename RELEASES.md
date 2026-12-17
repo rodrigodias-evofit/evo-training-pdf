@@ -1,5 +1,18 @@
 # Versões
 
+## v0.2.0 | 17/12/2026 | Sprint 1, acesso e equipes
+
+**Entrou**
+- Tema com a cor da equipe e conferência de contraste.
+
+**Testes:** 171 testes em contêiner sem rede, na verificação completa do GitHub.
+
+**Sem teste ou com limite conhecido**
+- As rotas de geração respondem `501` até a v0.4.0.
+- O serviço precisa rodar com um processo só, porque o registro de pedidos repetidos fica na memória.
+
+**Como voltar:** Coloque a imagem da v0.1.0.
+
 ## v0.1.0 | 17/12/2026 | Sprint 0, fundação
 
 **Entrou**
