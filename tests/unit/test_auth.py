@@ -12,6 +12,12 @@ NOW = 1_800_000_000
 BODY = b'{"a":1}'
 INVALID = {"code": "SIGNATURE_INVALID"}
 
+# O que cada rota responde a um pedido bem assinado com um corpo fora do contrato. A do WOD ainda não existe.
+PASSOU = {
+    ROUTES["week"]: (422, {"code": "INVALID_PAYLOAD"}),
+    ROUTES["wod"]: (501, {"code": "NOT_IMPLEMENTED", "kind": "wod"}),
+}
+
 rotas = pytest.mark.parametrize("path", ROUTES.values())
 
 
@@ -87,10 +93,10 @@ def test_assinatura_ausente_ou_malformada_falha(signature):
 # Por HTTP
 
 
-@pytest.mark.parametrize("kind", ROUTES)
-def test_http_valida_responde_501(client, kind):
-    r = client.post(ROUTES[kind], content=BODY, headers=signed_headers(BODY))
-    assert (r.status_code, r.json()) == (501, {"code": "NOT_IMPLEMENTED", "kind": kind})
+@rotas
+def test_http_valida_passa_pela_assinatura(client, path):
+    r = client.post(path, content=BODY, headers=signed_headers(BODY))
+    assert (r.status_code, r.json()) == PASSOU[path]
 
 
 @rotas
@@ -121,7 +127,7 @@ def test_http_corpo_adulterado_401(client, path):
 @rotas
 def test_http_repetida_401(client, path):
     headers = signed_headers(BODY)
-    assert client.post(path, content=BODY, headers=headers).status_code == 501
+    assert client.post(path, content=BODY, headers=headers).status_code == PASSOU[path][0]
     r = client.post(path, content=BODY, headers=headers)
     assert (r.status_code, r.json()) == (401, INVALID)
 
@@ -136,13 +142,14 @@ def test_http_sem_request_id_422(client, path):
 def test_http_dois_ids_no_mesmo_segundo_passam(client, path):
     ts = int(time.time())
     for rid in ("r1", "r2"):
-        assert client.post(path, content=BODY, headers=signed_headers(BODY, rid, ts)).status_code == 501
+        assert client.post(path, content=BODY, headers=signed_headers(BODY, rid, ts)).status_code == PASSOU[path][0]
 
 
 @rotas
 def test_http_limite_de_1_mb(client, path):
     limite = b"x" * MAX_BODY
-    assert client.post(path, content=limite, headers=signed_headers(limite, "r1")).status_code == 501
+    r = client.post(path, content=limite, headers=signed_headers(limite, "r1"))
+    assert (r.status_code, r.json()) == PASSOU[path]
     acima = limite + b"x"
     r = client.post(path, content=acima, headers=signed_headers(acima, "r2"))
     assert (r.status_code, r.json()) == (422, {"code": "PAYLOAD_TOO_LARGE"})

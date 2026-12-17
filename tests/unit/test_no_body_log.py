@@ -1,5 +1,6 @@
 """O corpo do pedido não vai para o registro nem para o disco. O teste usa o serviço real, em outro processo."""
 import http.client
+import json
 import os
 import secrets
 import socket
@@ -8,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-from conftest import ROUTES, signed_headers
+from conftest import ROUTES, example, signed_headers
 
 PASTAS = ["/tmp", "/var/tmp", "/dev/shm", "/app", str(Path.home())]
 
@@ -70,7 +71,7 @@ def test_corpo_nao_aparece_no_registro_nem_no_disco():
         agora = int(time.time())
         for i, path in enumerate(ROUTES.values()):
             casos = [
-                (501, curto, signed_headers(curto, f"{path}-1")),
+                (501 if path == ROUTES["wod"] else 422, curto, signed_headers(curto, f"{path}-1")),
                 (422, curto, signed_headers(curto, None, agora - i)),
                 (422, grande, signed_headers(grande, f"{path}-2")),
                 (401, curto, {}),
@@ -81,6 +82,14 @@ def test_corpo_nao_aparece_no_registro_nem_no_disco():
                 got, answer = post(port, path, body, headers)
                 assert got == status
                 assert frase not in answer
+        semana = example("week-ok")
+        semana["cover"]["athlete_name"] = frase.decode()
+        for pages, rid in ((7, "semana-ok"), (6, "semana-reprovada")):
+            semana["expected"]["pages"], semana["request_id"] = pages, rid
+            body = json.dumps(semana).encode()
+            status, answer = post(port, ROUTES["week"], body, signed_headers(body, rid))
+            assert status == 200 and (b'"status":"ok"' in answer) == (pages == 7)
+            assert frase not in answer
         no_disco = files_with(frase, since)
     finally:
         process.terminate()

@@ -1,1 +1,4 @@
-"""Desenho das páginas. Não importa `qa/`. As páginas entram na HIST-ET-016."""
+"""Desenho das páginas. Não importa `qa/`. Todo texto do pedido passa por `esc()`; nenhuma função aceita HTML pronto."""
+from . import common, cover, day, index, table, tracking
+
+__all__ = ["common", "cover", "day", "index", "table", "tracking"]
