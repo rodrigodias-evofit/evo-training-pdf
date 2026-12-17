@@ -1,5 +1,17 @@
 # Versões
 
+## v0.4.0 | 17/12/2026 | Sprint 3, semana do aluno, IA, revisão e aprovação
+
+**Entrou**
+- PDF da semana: capa, índice, dias, cargas, acompanhamento e checagem de qualidade.
+
+**Testes:** verificação completa do GitHub.
+
+**Sem teste ou com limite conhecido**
+- A API ainda não pede o PDF. A ligação chega no sprint 4.
+
+**Como voltar:** Coloque a imagem da v0.3.0.
+
 ## v0.3.0 | 17/12/2026 | Sprint 2, método, ficha e autorizações
 
 **Entrou**
