@@ -1,12 +1,17 @@
 import hashlib
+import logging
 import os
 
 import weasyprint
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 
+from . import render
 from .auth import ReplayCache, SignatureError, verify
-from .schemas import RenderKind
+from .schemas import WeekPayload
+
+logger = logging.getLogger("evo_pdf")
 
 SECRET = os.environ.get("PDF_SHARED_SECRET", "").encode()
 if len(SECRET) < 32:
@@ -35,7 +40,13 @@ async def _read_body(request: Request) -> tuple[bytes | None, str]:
     return (None if body is None else bytes(body)), digest.hexdigest()
 
 
-async def _guarded(request: Request, kind: RenderKind):
+def _error(status: int, code: str, **headers: str) -> JSONResponse:
+    """A resposta de erro leva só o código: nada do corpo recebido volta."""
+    return JSONResponse({"code": code}, status_code=status, headers=headers)
+
+
+async def _guarded(request: Request) -> tuple[bytes, str] | JSONResponse:
+    """Devolve o corpo conferido e o identificador do pedido, ou a resposta de erro."""
     body, body_sha256 = await _read_body(request)
     rid = request.headers.get("X-Evo-Request-Id", "")
     # A assinatura vem antes de qualquer outra checagem: quem não assina recebe sempre 401.
@@ -43,19 +54,39 @@ async def _guarded(request: Request, kind: RenderKind):
         verify(SECRET, request.headers.get("X-Evo-Timestamp"), request.headers.get("X-Evo-Signature"),
                body_sha256, rid, _cache)
     except SignatureError:
-        return JSONResponse({"code": "SIGNATURE_INVALID"}, status_code=401)
+        return _error(401, "SIGNATURE_INVALID")
     if body is None:
-        return JSONResponse({"code": "PAYLOAD_TOO_LARGE"}, status_code=422)
+        return _error(422, "PAYLOAD_TOO_LARGE")
     if not rid:
-        return JSONResponse({"code": "REQUEST_ID_REQUIRED"}, status_code=422)
-    return JSONResponse({"code": "NOT_IMPLEMENTED", "kind": kind}, status_code=501)
+        return _error(422, "REQUEST_ID_REQUIRED")
+    return body, rid
 
 
 @app.post("/v1/render/week")
 async def render_week(request: Request):
-    return await _guarded(request, "week")
+    guarded = await _guarded(request)
+    if isinstance(guarded, JSONResponse):
+        return guarded
+    body, rid = guarded
+    try:
+        payload = WeekPayload.model_validate_json(body)
+    except ValidationError:
+        return _error(422, "INVALID_PAYLOAD")
+    if payload.request_id != rid:
+        return _error(422, "INVALID_PAYLOAD")
+    try:
+        return JSONResponse(await render.run_week(payload))
+    except render.Busy:
+        return _error(503, "BUSY", **{"Retry-After": "5"})
+    except Exception as error:
+        # Só o tipo: a mensagem do erro pode conter texto do corpo.
+        logger.error("desenho da semana falhou: %s", type(error).__name__)
+        return _error(500, "RENDER_FAILED")
 
 
 @app.post("/v1/render/wod")
 async def render_wod(request: Request):
-    return await _guarded(request, "wod")
+    guarded = await _guarded(request)
+    if isinstance(guarded, JSONResponse):
+        return guarded
+    return JSONResponse({"code": "NOT_IMPLEMENTED", "kind": "wod"}, status_code=501)

@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "request_id": "pedido-semana-completa",
+  "kind": "week",
+  "locale": "pt-BR",
+  "file_name": "Aluno_Exemplo_Sem_4.pdf",
+  "video_base_url": "https://www.youtube.com/results?search_query=",
+  "expected": {
+    "pages": 10,
+    "links": 49
+  },
+  "theme": {
+    "team_name": "Equipe Exemplo de Condicionamento",
+    "accent_hex": "#F4C20A"
+  },
+  "cover": {
+    "kicker": "Semana 4",
+    "title": "Força, volume e motor",
+    "athlete_name": "Aluno Exemplo",
+    "period_label": "28/12 a 03/01"
+  },
+  "index_page": {
+    "summary": "Progredir carga e volume",
+    "cards": [
+      {
+        "title": "Fase",
+        "text": "Progressão"
+      },
+      {
+        "title": "Dias",
+        "text": "5 dias de treino"
+      },
+      {
+        "title": "Foco",
+        "text": "Agachamento e levantamento terra"
+      },
+      {
+        "title": "Vídeos",
+        "text": "Toque em Abrir vídeo para ver a execução."
+      }
+    ],
+    "changes": [
+      "Subiu: agachamento frontal, levantamento terra",
+      "Desceu: corrida",
+      "Trocado: supino com barra por supino com halteres",
+      "Adicionado: caminhada do fazendeiro",
+      "Removido: flexão na parada de mão",
+      "Formato mudou: condicionamento do dia 2"
+    ]
+  },
+  "days": [
+    {
+      "label": "Dia 1",
+      "title": "Força inferior",
+      "note": null,
+      "pages": [
+        {
+          "part_label": null,
+          "blocks": [
+            {
+              "tag": "Aquecimento",
+              "name": "Preparação",
+              "badge": null,
+              "description": null,
+              "warmup": true,
+              "rows": [
+                {
+                  "label": "Geral",
+                  "name": "Bicicleta leve",
+                  "scheme": "300 s",
+                  "cond": null,
+                  "video_query": "bike leve aquecimento execucao"
+                },
+                {
+                  "label": "Ativação",
+                  "name": "Ponte de glúteo",
+                  "scheme": "2x15",
+                  "cond": null,
+                  "video_query": "ponte de gluteo execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Força",
+              "name": "Agachamento",
+              "badge": null,
+              "description": "Desça com controle e mantenha o tronco firme.",
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Agachamento frontal",
+                  "scheme": "5x5 · 72% do 1RM",
+                  "cond": "Pare se a técnica mudar.",
+                  "video_query": "agachamento frontal execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Levantamento terra romeno",
+                  "scheme": "4x10 por lado · 60 s · 500 m · 20 cal · 100 kg",
+                  "cond": null,
+                  "video_query": "levantamento terra romeno execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Afundo com halteres",
+                  "scheme": "12x10 por lado · 120 s · 1000 m · 250 cal · 102,5% do 1RM · cadência 3-1-1 firme",
+                  "cond": null,
+                  "video_query": "afundo com halteres execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Condicionamento",
+              "name": "Motor",
+              "badge": "AMRAP 12 min",
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Arremesso de bola na parede",
+                  "scheme": "12",
+                  "cond": null,
+                  "video_query": "arremesso de bola na parede execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Remo",
+                  "scheme": "15 cal",
+                  "cond": null,
+                  "video_query": "remo ergometro execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Corda",
+                  "scheme": "40 saltos",
+                  "cond": null,
+                  "video_query": "pular corda execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Acessório",
+              "name": "Core",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Prancha frontal",
+                  "scheme": "3 x 45 s",
+                  "cond": null,
+                  "video_query": "prancha frontal execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Inseto morto",
+                  "scheme": "3x10 por lado",
+                  "cond": null,
+                  "video_query": "inseto morto abdominal execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Rosca martelo",
+                  "scheme": "3x12",
+                  "cond": null,
+                  "video_query": "rosca martelo execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Volta à calma",
+              "name": "Respiração",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Respiração deitada",
+                  "scheme": null,
+                  "cond": "5 minutos, sem pressa",
+                  "video_query": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dia 2",
+      "title": "Dia com 13 linhas",
+      "note": null,
+      "pages": [
+        {
+          "part_label": null,
+          "blocks": [
+            {
+              "tag": "Aquecimento",
+              "name": "Preparação",
+              "badge": null,
+              "description": null,
+              "warmup": true,
+              "rows": [
+                {
+                  "label": "Geral",
+                  "name": "Corda leve",
+                  "scheme": "180 s",
+                  "cond": null,
+                  "video_query": "pular corda execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Força",
+              "name": "Empurrar e puxar",
+              "badge": null,
+              "description": "Suba a carga só se as repetições saírem limpas.",
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Agachamento frontal",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "agachamento frontal execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Levantamento terra",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "levantamento terra execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Afundo com halteres",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "afundo com halteres execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Subida no caixote",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "subida no caixote execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Condicionamento",
+              "name": "Intervalos",
+              "badge": "EMOM 20 min",
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Remada curvada",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "remada curvada execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Supino com halteres",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "supino com halteres execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Desenvolvimento em pé",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "desenvolvimento em pe execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Barra fixa",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "barra fixa execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Rosca martelo",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "rosca martelo execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Acessório",
+              "name": "Complemento",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Puxada para o rosto",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "puxada para o rosto execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Prancha frontal",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "prancha frontal execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Prancha lateral",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "prancha lateral execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Inseto morto",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "inseto morto execucao"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dia 3",
+      "title": "Corpo inteiro",
+      "note": "Descanse de 2 a 3 minutos entre as séries de força.",
+      "pages": [
+        {
+          "part_label": null,
+          "blocks": [
+            {
+              "tag": "Aquecimento",
+              "name": "Preparação",
+              "badge": null,
+              "description": null,
+              "warmup": true,
+              "rows": [
+                {
+                  "label": "Geral",
+                  "name": "Remo leve",
+                  "scheme": "300 s",
+                  "cond": null,
+                  "video_query": "remo ergometro leve execucao"
+                },
+                {
+                  "label": "Ativação",
+                  "name": "Agachamento sem carga",
+                  "scheme": "2x10",
+                  "cond": null,
+                  "video_query": "agachamento livre sem carga execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Força",
+              "name": "Levantamento terra",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Levantamento terra",
+                  "scheme": "5x3 · 78% do 1RM",
+                  "cond": null,
+                  "video_query": "levantamento terra execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Subida no caixote",
+                  "scheme": "3x8 por lado",
+                  "cond": null,
+                  "video_query": "subida no caixote execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Barra fixa com elástico",
+                  "scheme": "4x6",
+                  "cond": null,
+                  "video_query": "barra fixa com elastico execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Condicionamento",
+              "name": "Ritmo constante",
+              "badge": "For time",
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Corrida",
+                  "scheme": "400 m",
+                  "cond": null,
+                  "video_query": "corrida leve execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Abdominal com bola",
+                  "scheme": "20",
+                  "cond": null,
+                  "video_query": "abdominal com bola medicinal execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Acessório",
+              "name": "Estabilidade",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Caminhada do fazendeiro",
+                  "scheme": "4 x 30 m",
+                  "cond": null,
+                  "video_query": "caminhada do fazendeiro execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Prancha lateral",
+                  "scheme": "3 x 30 s por lado",
+                  "cond": null,
+                  "video_query": "prancha lateral execucao"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dia 4",
+      "title": "Recuperação ativa",
+      "note": "Dia leve.",
+      "pages": [
+        {
+          "part_label": null,
+          "blocks": [
+            {
+              "tag": "Recuperação",
+              "name": "Caminhada e mobilidade",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Caminhada leve",
+                  "scheme": "1800 s",
+                  "cond": null,
+                  "video_query": "caminhada leve execucao"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dia 5",
+      "title": "Força e motor",
+      "note": "Faça a Parte 2 no mesmo dia, depois de 10 minutos de pausa.",
+      "pages": [
+        {
+          "part_label": "Parte 1",
+          "blocks": [
+            {
+              "tag": "Aquecimento",
+              "name": "Preparação",
+              "badge": null,
+              "description": null,
+              "warmup": true,
+              "rows": [
+                {
+                  "label": "Geral",
+                  "name": "Bicicleta leve",
+                  "scheme": "300 s",
+                  "cond": null,
+                  "video_query": "bike leve aquecimento execucao"
+                },
+                {
+                  "label": "Ativação",
+                  "name": "Ponte de glúteo",
+                  "scheme": "2x15",
+                  "cond": null,
+                  "video_query": "ponte de gluteo execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Força",
+              "name": "Agachamento",
+              "badge": null,
+              "description": "Desça com controle e mantenha o tronco firme.",
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Agachamento frontal",
+                  "scheme": "5x5 · 72% do 1RM",
+                  "cond": null,
+                  "video_query": "agachamento frontal execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Levantamento terra romeno",
+                  "scheme": "4x8 · RPE 7",
+                  "cond": null,
+                  "video_query": "levantamento terra romeno execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Afundo com halteres",
+                  "scheme": "3x10 por lado",
+                  "cond": null,
+                  "video_query": "afundo com halteres execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Condicionamento",
+              "name": "Motor",
+              "badge": "AMRAP 12 min",
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Arremesso de bola na parede",
+                  "scheme": "12",
+                  "cond": null,
+                  "video_query": "arremesso de bola na parede execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Remo",
+                  "scheme": "15 cal",
+                  "cond": null,
+                  "video_query": "remo ergometro execucao"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part_label": "Parte 2",
+          "blocks": [
+            {
+              "tag": "Força",
+              "name": "Levantamento terra",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Levantamento terra",
+                  "scheme": "5x3 · 78% do 1RM",
+                  "cond": null,
+                  "video_query": "levantamento terra execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Subida no caixote",
+                  "scheme": "3x8 por lado",
+                  "cond": null,
+                  "video_query": "subida no caixote execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Barra fixa com elástico",
+                  "scheme": "4x6",
+                  "cond": null,
+                  "video_query": "barra fixa com elastico execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Condicionamento",
+              "name": "Ritmo constante",
+              "badge": "For time",
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Corrida",
+                  "scheme": "400 m",
+                  "cond": null,
+                  "video_query": "corrida leve execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Abdominal com bola",
+                  "scheme": "20",
+                  "cond": null,
+                  "video_query": "abdominal com bola medicinal execucao"
+                }
+              ]
+            },
+            {
+              "tag": "Acessório",
+              "name": "Estabilidade",
+              "badge": null,
+              "description": null,
+              "warmup": false,
+              "rows": [
+                {
+                  "label": null,
+                  "name": "Caminhada do fazendeiro",
+                  "scheme": "4 x 30 m",
+                  "cond": null,
+                  "video_query": "caminhada do fazendeiro execucao"
+                },
+                {
+                  "label": null,
+                  "name": "Prancha lateral",
+                  "scheme": "3 x 30 s por lado",
+                  "cond": null,
+                  "video_query": "prancha lateral execucao"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reference_page": {
+    "title": "Cargas de referência",
+    "subtitle": "Os percentuais da semana saem desta tabela.",
+    "columns": [
+      "Exercício",
+      "Marca (kg)",
+      "Data"
+    ],
+    "rows": [
+      [
+        "Agachamento frontal",
+        "40",
+        "01/12/2026"
+      ],
+      [
+        "Levantamento terra",
+        "47",
+        "02/12/2026"
+      ],
+      [
+        "Afundo com halteres",
+        "54",
+        "03/12/2026"
+      ],
+      [
+        "Subida no caixote",
+        "61",
+        "04/12/2026"
+      ],
+      [
+        "Remada curvada",
+        "68",
+        "05/12/2026"
+      ],
+      [
+        "Supino com halteres",
+        "75",
+        "06/12/2026"
+      ],
+      [
+        "Desenvolvimento em pé",
+        "82",
+        "07/12/2026"
+      ],
+      [
+        "Barra fixa",
+        "89",
+        "08/12/2026"
+      ],
+      [
+        "Rosca martelo",
+        "96",
+        "09/12/2026"
+      ],
+      [
+        "Puxada para o rosto",
+        "103",
+        "10/12/2026"
+      ]
+    ]
+  },
+  "tracking_page": {
+    "title": "Acompanhamento da semana",
+    "subhead": "Anote a série que você fez",
+    "lines": 13
+  }
+}
