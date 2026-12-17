@@ -1,0 +1,21 @@
+[project]
+name = "evo-training-pdf"
+version = "0.1.0"
+requires-python = "==3.13.*"
+dependencies = [
+  "weasyprint==70.0",
+  "fastapi==0.168.1",
+  "pypdf==7.4.0",
+  "uvicorn==0.57.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "fonttools==4.69.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+# Só entram pacotes publicados até esta data. Avance a data ao atualizar uma versão (mínimo de 3 dias de publicação).
+[tool.uv]
+exclude-newer = "2026-12-14T18:30:00Z"

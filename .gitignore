@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.dev/
+.env
+.env.*
+.DS_Store
+
+# grafo local do código
+graphify-out/

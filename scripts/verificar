@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Rode sem `heavy` por fora: cada passo pesado já usa a fila.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 scripts/check_boundaries.py
+heavy docker build --target test -t evo-training-pdf:test .
+heavy docker run --rm --network none -m 768m evo-training-pdf:test
+heavy docker build --target runtime -t evo-training-pdf:dev .
+../.squad/verificar-nomes.sh . | tail -1 | grep -q LIMPO
+echo "verificar: ok"
