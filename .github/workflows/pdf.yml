@@ -1,14 +1,13 @@
-# Arquivo pronto, ainda fora de .github/: falta a permissão `workflow` na conta.
-# Os passos são os de scripts/verificar, sem a fila `heavy`, que só existe na máquina local.
+# Os mesmos passos de scripts/verificar, sem a fila `heavy`, que só existe na máquina local.
 name: pdf
 on:
   push:
-    branches: [main]
-  pull_request:
-
+  workflow_dispatch:
 permissions:
   contents: read
-
+concurrency:
+  group: pdf-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verificar:
     runs-on: ubuntu-24.04
