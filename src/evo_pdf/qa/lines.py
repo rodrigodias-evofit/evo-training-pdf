@@ -1,9 +1,9 @@
-"""Linhas de exercício por página de dia. O aquecimento não conta: `PageInfo.rows` já o exclui."""
+"""Linhas de exercício por página de dia ou de WOD. O aquecimento não conta: `PageInfo.rows` já o exclui."""
 MAX_WARN, MAX_FAIL = 12, 13
 
 
 def count(infos) -> list[dict]:
-    return [{"page": i, "rows": info.rows} for i, info in enumerate(infos, start=1) if info.kind == "day"]
+    return [{"page": i, "rows": info.rows} for i, info in enumerate(infos, start=1) if info.kind in ("day", "wod")]
 
 
 def check(lines: list[dict]) -> list[dict]:

@@ -14,6 +14,7 @@ T200 = Annotated[str, Field(min_length=1, max_length=200)]
 Opt40 = Annotated[str, Field(max_length=40)] | None
 Opt80 = Annotated[str, Field(max_length=80)] | None
 Opt200 = Annotated[str, Field(max_length=200)] | None
+VideoQuery = Annotated[str, Field(pattern=r"^[a-z0-9 ]{3,80} execucao$")] | None
 
 
 class Strict(BaseModel):
@@ -54,7 +55,7 @@ class Row(Strict):
     name: T200
     scheme: Opt80
     cond: Opt200
-    video_query: Annotated[str, Field(pattern=r"^[a-z0-9 ]{3,80} execucao$")] | None
+    video_query: VideoQuery
 
 
 class Block(Strict):
@@ -113,11 +114,55 @@ class WeekPayload(Strict):
     tracking_page: TrackingPage
 
 
+class WodExpected(Strict):
+    pages: int = Field(ge=1, le=1)
+    links: int = Field(ge=0, le=150)
+
+
+class WodRow(Strict):
+    name: T200
+    scheme: T200
+    video_query: VideoQuery
+    kind: Literal["reps", "cond"]
+    scaled: Opt200
+
+
+class WodBlock(Strict):
+    name: Opt200
+    description: Opt200
+    rows: list[WodRow] = Field(min_length=1, max_length=30)
+
+
+class WodBody(Strict):
+    title: T200
+    format_badge: str = Field(max_length=200)
+    time_cap: Opt200
+    modality: Literal["Solo", "Dupla", "Trio"]
+    blocks: list[WodBlock] = Field(min_length=1, max_length=5)
+    # No trio, a API escreve uma parte por movimento: 13 nomes de 80 letras somam 1.284.
+    footer_split: Annotated[str, Field(max_length=1300)] | None
+
+
+class WodPayload(Strict):
+    schema_version: int = Field(ge=1, le=1)
+    request_id: str = Field(min_length=1, max_length=64)
+    kind: Literal["wod"]
+    locale: Literal["pt-BR"]
+    file_name: str = Field(pattern=r"^[A-Za-z0-9_]{1,80}\.pdf$")
+    video_base_url: str = Field(pattern=VIDEO_BASE_URL_RE)
+    expected: WodExpected
+    theme: Theme
+    wod: WodBody
+
+
+Payload = Annotated[WeekPayload | WodPayload, Field(discriminator="kind")]
+
+
 @dataclass(frozen=True)
 class PageInfo:
-    kind: Literal["cover", "index", "day", "reference", "tracking"]
+    kind: Literal["cover", "index", "day", "reference", "tracking", "wod"]
     day_index: int | None
-    rows: int        # linhas de exercício fora do aquecimento (só em 'day')
+    rows: int        # linhas de exercício fora do aquecimento (só em 'day' e 'wod')
     video_rows: int  # linhas com vídeo na página (inclui o aquecimento)
 
 

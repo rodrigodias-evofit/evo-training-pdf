@@ -2,7 +2,6 @@ import urllib.parse
 
 from ..css import stylesheet
 from ..escape import esc
-from ..schemas import WeekPayload
 from ..theme import ThemeResult
 
 
@@ -22,11 +21,14 @@ def footer(team_name: str, number: int) -> str:
     return f'<div class="foot"><span>{esc(team_name)}</span><span>Página {number}</span></div>'
 
 
-def document(payload: WeekPayload, theme: ThemeResult, pages: list[str]) -> str:
-    """Uma `<section class="sheet">` por página. O número da página é a posição na lista."""
+def document(title: str, team_name: str, theme: ThemeResult, pages: list[str], rules: str = "") -> str:
+    """Uma `<section class="sheet">` por página. O número da página é a posição na lista.
+
+    `rules` é o CSS próprio de um tipo de documento. Ele vem do código, nunca do pedido.
+    """
     sheets = "".join(
-        f'<section class="sheet"><div class="topbar"></div>{footer(payload.theme.team_name, n)}{page}</section>'
+        f'<section class="sheet"><div class="topbar"></div>{footer(team_name, n)}{page}</section>'
         for n, page in enumerate(pages, start=1)
     )
-    return (f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>{esc(payload.cover.title)}</title>'
-            f'<style>{stylesheet(theme)}</style></head><body>{sheets}</body></html>')
+    return (f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>{esc(title)}</title>'
+            f'<style>{stylesheet(theme)}{rules}</style></head><body>{sheets}</body></html>')

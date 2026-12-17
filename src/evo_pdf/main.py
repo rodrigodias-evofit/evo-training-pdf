@@ -1,6 +1,7 @@
 import hashlib
 import logging
 import os
+from collections.abc import Awaitable, Callable
 
 import weasyprint
 from fastapi import FastAPI, Request
@@ -9,7 +10,7 @@ from pydantic import ValidationError
 
 from . import render
 from .auth import ReplayCache, SignatureError, verify
-from .schemas import WeekPayload
+from .schemas import WeekPayload, WodPayload
 
 logger = logging.getLogger("evo_pdf")
 
@@ -62,31 +63,33 @@ async def _guarded(request: Request) -> tuple[bytes, str] | JSONResponse:
     return body, rid
 
 
-@app.post("/v1/render/week")
-async def render_week(request: Request):
+async def _render(request: Request, model: type[WeekPayload] | type[WodPayload], run: Callable[..., Awaitable[dict]],
+                  subject: str) -> JSONResponse:
     guarded = await _guarded(request)
     if isinstance(guarded, JSONResponse):
         return guarded
     body, rid = guarded
     try:
-        payload = WeekPayload.model_validate_json(body)
+        payload = model.model_validate_json(body)
     except ValidationError:
         return _error(422, "INVALID_PAYLOAD")
     if payload.request_id != rid:
         return _error(422, "INVALID_PAYLOAD")
     try:
-        return JSONResponse(await render.run_week(payload))
+        return JSONResponse(await run(payload))
     except render.Busy:
         return _error(503, "BUSY", **{"Retry-After": "5"})
     except Exception as error:
         # Só o tipo: a mensagem do erro pode conter texto do corpo.
-        logger.error("desenho da semana falhou: %s", type(error).__name__)
+        logger.error("desenho %s falhou: %s", subject, type(error).__name__)
         return _error(500, "RENDER_FAILED")
+
+
+@app.post("/v1/render/week")
+async def render_week(request: Request):
+    return await _render(request, WeekPayload, render.run_week, "da semana")
 
 
 @app.post("/v1/render/wod")
 async def render_wod(request: Request):
-    guarded = await _guarded(request)
-    if isinstance(guarded, JSONResponse):
-        return guarded
-    return JSONResponse({"code": "NOT_IMPLEMENTED", "kind": "wod"}, status_code=501)
+    return await _render(request, WodPayload, render.run_wod, "do WOD")

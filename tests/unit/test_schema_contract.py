@@ -4,14 +4,16 @@ import json
 import re
 
 import pytest
-from conftest import EXAMPLES, example, post_week, signed_headers, ROUTES
-from pydantic import ValidationError
+from conftest import EXAMPLES, example, post_week, post_wod, signed_headers, ROUTES
+from pydantic import TypeAdapter, ValidationError
 
 from evo_pdf import schemas
-from evo_pdf.schemas import QaReport, WeekPayload
+from evo_pdf.schemas import Payload, QaReport
 
 SCHEMA_TEXT = (EXAMPLES.parent / "pdf-render.v1.schema.json").read_text(encoding="utf-8")
 SCHEMA = json.loads(SCHEMA_TEXT)
+WEEK, WOD = SCHEMA["$defs"]["week"], SCHEMA["$defs"]["wod"]
+MODEL = TypeAdapter(Payload)
 TYPES = {"object": dict, "array": list, "string": str, "null": type(None)}
 
 
@@ -30,6 +32,10 @@ def schema_accepts(value, schema: dict = SCHEMA) -> bool:
                 pass
             case "$ref":
                 ok &= schema_accepts(value, SCHEMA["$defs"][rule.removeprefix("#/$defs/")])
+            case "oneOf":
+                ok &= sum(schema_accepts(value, branch) for branch in rule) == 1
+            case "enum":
+                ok &= value in rule
             case "const":
                 ok &= type(value) is type(rule) and value == rule
             case "type":
@@ -64,15 +70,15 @@ def schema_accepts(value, schema: dict = SCHEMA) -> bool:
 
 def model_accepts(payload) -> bool:
     try:
-        WeekPayload.model_validate_json(json.dumps(payload))
+        MODEL.validate_json(json.dumps(payload))
         return True
     except ValidationError:
         return False
 
 
-def changed(path: str, value) -> dict:
+def changed(path: str, value, source: str = "week-full") -> dict:
     """O exemplo completo com um campo trocado. `path` usa pontos; número é posição na lista."""
-    payload = example("week-full")
+    payload = example(source)
     *parents, last = [int(p) if p.isdigit() else p for p in path.split(".")]
     target = payload
     for part in parents:
@@ -175,14 +181,16 @@ def test_valor_invalido_e_recusado_nos_dois(path, value):
 
 
 def test_todo_campo_e_obrigatorio_e_nenhum_objeto_aceita_campo_a_mais():
+    assert (len(list(objects(WEEK))), len(list(objects(WOD)))) == (12, 6)
     found = list(objects())
-    assert len(found) == 12
+    assert len(found) == 18
     for schema in found:
         assert schema["additionalProperties"] is False
         assert set(schema["required"]) == set(schema["properties"])
 
 
-def test_campo_ausente_e_recusado_nos_dois():
+@pytest.mark.parametrize("full, least", [(FULL, 40), (example("wod"), 20)], ids=["week", "wod"])
+def test_campo_ausente_e_recusado_nos_dois(full, least):
     def walk(node, path=()):
         for key in list(node) if isinstance(node, dict) else range(min(len(node), 1)):
             if isinstance(node, dict):
@@ -190,10 +198,10 @@ def test_campo_ausente_e_recusado_nos_dois():
             if isinstance(node[key], (dict, list)):
                 yield from walk(node[key], (*path, key))
 
-    paths = list(walk(FULL))
-    assert len(paths) > 40
+    paths = list(walk(full))
+    assert len(paths) > least
     for path in paths:
-        payload = copy.deepcopy(FULL)
+        payload = copy.deepcopy(full)
         target = payload
         for part in path[:-1]:
             target = target[part]
@@ -209,8 +217,77 @@ def test_linha_de_referencia_precisa_de_uma_celula_por_coluna():
 
 def test_a_base_de_video_tem_uma_definicao_so():
     assert SCHEMA_TEXT.count("^https://") == 1
-    assert SCHEMA["properties"]["video_base_url"] == {"$ref": "#/$defs/video_base_url"}
+    for branch in (WEEK, WOD):
+        assert branch["properties"]["video_base_url"] == {"$ref": "#/$defs/video_base_url"}
     assert SCHEMA["$defs"]["video_base_url"]["pattern"] == schemas.VIDEO_BASE_URL_RE
+
+
+# WOD. Os valores são: (campo, maior valor aceito, primeiro valor recusado).
+
+W_BLOCK = "wod.blocks.0"
+W_ROW = f"{W_BLOCK}.rows.0"
+A_WOD_BLOCK = example("wod")["wod"]["blocks"][0]
+WOD_LIMITS = [
+    ("request_id", "r" * 64, "r" * 65),
+    ("file_name", "a" * 80 + ".pdf", "a" * 81 + ".pdf"),
+    ("video_base_url", "https://" + "a" * 200, "https://" + "a" * 201),
+    ("expected.links", 150, 151),
+    ("theme.team_name", "x" * 80, "x" * 81),
+    ("wod.title", "x" * 200, "x" * 201),
+    ("wod.format_badge", "x" * 200, "x" * 201),
+    ("wod.time_cap", "x" * 200, "x" * 201),
+    ("wod.footer_split", "x" * 1300, "x" * 1301),
+    ("wod.blocks", [A_WOD_BLOCK] * 5, [A_WOD_BLOCK] * 6),
+    (f"{W_BLOCK}.name", "x" * 200, "x" * 201),
+    (f"{W_BLOCK}.description", "x" * 200, "x" * 201),
+    (f"{W_BLOCK}.rows", [A_WOD_BLOCK["rows"][0]] * 30, [A_WOD_BLOCK["rows"][0]] * 31),
+    (f"{W_ROW}.name", "ã" * 200, "ã" * 201),
+    (f"{W_ROW}.scheme", "x" * 200, "x" * 201),
+    (f"{W_ROW}.scaled", "x" * 200, "x" * 201),
+    (f"{W_ROW}.video_query", "a" * 80 + " execucao", "a" * 81 + " execucao"),
+]
+WOD_INVALID = [
+    ("schema_version", 2), ("schema_version", True), ("kind", "week"), ("kind", "outro"), ("locale", "en-US"),
+    ("file_name", "../a.pdf"), ("expected.pages", 0), ("expected.pages", 2), ("expected.pages", 4), ("expected.pages", True),
+    ("expected.links", -1), ("theme.accent_hex", "#000;}"), ("wod.title", ""), ("wod.modality", "solo"), ("wod.modality", None),
+    ("wod.blocks", []), (f"{W_BLOCK}.rows", []), (f"{W_ROW}.name", ""), (f"{W_ROW}.scheme", ""), (f"{W_ROW}.kind", "warmup"),
+    (f"{W_ROW}.video_query", "wall ball"), (f"{W_ROW}.video_query", "wall &amp ball execucao"),
+    (f"{W_ROW}.video_query", "wall & ball execucao"), (f"{W_ROW}.video_query", ""),
+    *(("video_base_url", url) for url in (None, "", "http://exemplo.test/?q=", 'https://exemplo.test/"', "https://exemplo.test/ ?q=",
+                                          "https://exemplo.test/<b", "javascript:alert(1)")),
+]
+
+
+def test_exemplo_do_wod_passa_nos_dois():
+    assert (schema_accepts(example("wod")), model_accepts(example("wod"))) == (True, True)
+
+
+@pytest.mark.parametrize("path, accepted, refused", WOD_LIMITS, ids=[case[0] for case in WOD_LIMITS])
+def test_limite_do_wod_igual_nos_dois(path, accepted, refused):
+    for value, result in ((accepted, True), (refused, False)):
+        payload = changed(path, value, "wod")
+        assert (schema_accepts(payload), model_accepts(payload)) == (result, result)
+
+
+@pytest.mark.parametrize("path, value", WOD_INVALID)
+def test_valor_invalido_do_wod_e_recusado_nos_dois(path, value):
+    payload = changed(path, value, "wod")
+    assert (schema_accepts(payload), model_accepts(payload)) == (False, False)
+
+
+@pytest.mark.parametrize("path", ["theme.accent_hex", "wod.time_cap", "wod.footer_split", f"{W_BLOCK}.name",
+                                  f"{W_BLOCK}.description", f"{W_ROW}.video_query", f"{W_ROW}.scaled"])
+def test_campo_do_wod_que_aceita_nulo(path):
+    payload = changed(path, None, "wod")
+    assert (schema_accepts(payload), model_accepts(payload)) == (True, True)
+
+
+def test_semana_com_uma_pagina_esperada_continua_no_contrato(client):
+    """O contrato da semana já aceitava este valor. Quem reprova é a conta de páginas, e o PDF não sai."""
+    payload = changed("expected.pages", 1)
+    assert (schema_accepts(payload), model_accepts(payload)) == (True, True)
+    result = post_week(client, payload).json()
+    assert "PAGE_COUNT_MISMATCH" in [p["code"] for p in result["qa"]["problems"]] and "pdf_base64" not in result
 
 
 def test_o_relatorio_declara_os_avisos():
@@ -241,4 +318,25 @@ def test_http_corpo_que_nao_e_o_json_esperado_da_422(client, body):
 
 def test_http_identificador_diferente_do_cabecalho_da_422(client):
     r = post_week(client, example("week-ok"), request_id="outro-pedido")
+    assert (r.status_code, r.json()) == (422, {"code": "INVALID_PAYLOAD"})
+
+
+@pytest.mark.parametrize("payload", [
+    changed("expected.pages", 2, "wod"),
+    changed("video_base_url", 'https://exemplo.test/"', "wod"),
+    changed(f"{W_ROW}.video_query", "wall &amp; ball execucao", "wod"),
+    changed("wod.title", {"texto-do-corpo": "x"}, "wod"),
+])
+def test_http_wod_fora_do_contrato_da_422(client, payload):
+    r = post_wod(client, payload)
+    assert (r.status_code, r.json()) == (422, {"code": "INVALID_PAYLOAD"})
+
+
+def test_http_cada_rota_so_aceita_o_proprio_tipo(client):
+    for r in (post_wod(client, example("week-ok")), post_week(client, example("wod"))):
+        assert (r.status_code, r.json()) == (422, {"code": "INVALID_PAYLOAD"})
+
+
+def test_http_identificador_do_wod_diferente_do_cabecalho_da_422(client):
+    r = post_wod(client, example("wod"), request_id="outro-pedido")
     assert (r.status_code, r.json()) == (422, {"code": "INVALID_PAYLOAD"})

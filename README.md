@@ -2,7 +2,7 @@
 
 Serviço que desenha os PDFs do Evo-Training. Só a API o chama, por rede interna, na porta 4312.
 
-A rota da semana devolve o PDF com o relatório de QA, ou `qa_failed` sem PDF. A rota do WOD confere a assinatura e responde `501` até a v0.6.0.
+As duas rotas devolvem o PDF com o relatório de QA, ou `qa_failed` sem PDF. O PDF do WOD tem sempre uma página: o serviço diminui a letra até o conteúdo caber e reprova quando nem a menor letra cabe.
 
 ## Rotas
 
@@ -10,7 +10,7 @@ A rota da semana devolve o PDF com o relatório de QA, ou `qa_failed` sem PDF. A
 |---|---|
 | `GET /healthz` | `200` com `{"ok":true,"weasyprint":"70.0"}` |
 | `POST /v1/render/week` | `200` com `status` `ok` ou `qa_failed`. Recusas, nesta ordem: `401 SIGNATURE_INVALID`, `422 PAYLOAD_TOO_LARGE`, `422 REQUEST_ID_REQUIRED`, `422 INVALID_PAYLOAD`, `503 BUSY` (com `Retry-After`) e `500 RENDER_FAILED` |
-| `POST /v1/render/wod` | `401`, `422` (as duas primeiras) ou `501 NOT_IMPLEMENTED` |
+| `POST /v1/render/wod` | As mesmas respostas da semana. As duas rotas dividem a mesma fila |
 
 Um pedido sem assinatura válida recebe sempre `401`, qualquer que seja o outro problema dele.
 

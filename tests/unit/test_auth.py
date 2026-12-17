@@ -12,10 +12,10 @@ NOW = 1_800_000_000
 BODY = b'{"a":1}'
 INVALID = {"code": "SIGNATURE_INVALID"}
 
-# O que cada rota responde a um pedido bem assinado com um corpo fora do contrato. A do WOD ainda não existe.
+# O que cada rota responde a um pedido bem assinado com um corpo fora do contrato.
 PASSOU = {
     ROUTES["week"]: (422, {"code": "INVALID_PAYLOAD"}),
-    ROUTES["wod"]: (501, {"code": "NOT_IMPLEMENTED", "kind": "wod"}),
+    ROUTES["wod"]: (422, {"code": "INVALID_PAYLOAD"}),
 }
 
 rotas = pytest.mark.parametrize("path", ROUTES.values())
