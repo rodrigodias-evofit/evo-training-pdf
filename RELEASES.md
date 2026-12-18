@@ -1,5 +1,14 @@
 # Versões
 
+## v0.7.0 | 18/12/2026 | Sprint 6, desempenho e rede
+
+**Entrou**
+- Testes de desempenho e de rede: semana de 7 dias com 40 exercícios em 0,6 s e WOD em 0,3 s, em contêiner sem rede (limites 30 s e 10 s); nenhuma tentativa de rede. Medida em `docs/desempenho.md`.
+
+**Testes:** 718 testes no contêiner sem rede e a verificação do GitHub.
+
+**Como voltar:** Coloque a imagem da v0.6.0.
+
 ## v0.6.0 | 18/12/2026 | Sprint 5, PDF do WOD
 
 **Entrou**
