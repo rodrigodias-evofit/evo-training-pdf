@@ -17,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_boundaries.py
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24.24.0 }
+      - run: node scripts/scan-secrets.mjs --self-test && node scripts/scan-secrets.mjs
       - run: docker build --target test -t evo-training-pdf:test .
       - run: docker run --rm --network none -m 768m evo-training-pdf:test
       - run: docker build --target runtime -t evo-training-pdf:dev .

@@ -17,6 +17,8 @@ if [ "${1:-}" = "--e2e-payload" ]; then
   exit 0
 fi
 python3 scripts/check_boundaries.py
+node scripts/scan-secrets.mjs --self-test
+node scripts/scan-secrets.mjs
 heavy docker build --target test -t "$IMAGE:test" .
 heavy docker run --rm --network none -m 768m "$IMAGE:test"
 heavy docker build --target runtime -t "$IMAGE:dev" .

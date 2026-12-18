@@ -12,3 +12,6 @@
 Dockerfile
 README.md
 ci
+graphify-out
+*.pem
+*.key
