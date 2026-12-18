@@ -35,9 +35,13 @@ def example(name: str) -> dict:
     return json.loads((EXAMPLES / f"{name}.json").read_text(encoding="utf-8"))
 
 
-def post_week(client, payload: dict, request_id: str | None = None):
+def post_week(client, payload: dict, request_id: str | None = None, route: str = "week"):
     body = json.dumps(payload).encode()
-    return client.post(ROUTES["week"], content=body, headers=signed_headers(body, request_id or payload["request_id"]))
+    return client.post(ROUTES[route], content=body, headers=signed_headers(body, request_id or payload["request_id"]))
+
+
+def post_wod(client, payload: dict, request_id: str | None = None):
+    return post_week(client, payload, request_id, "wod")
 
 
 def with_days(days: list[dict], source: str = "week-ok") -> dict:

@@ -71,7 +71,7 @@ def test_corpo_nao_aparece_no_registro_nem_no_disco():
         agora = int(time.time())
         for i, path in enumerate(ROUTES.values()):
             casos = [
-                (501 if path == ROUTES["wod"] else 422, curto, signed_headers(curto, f"{path}-1")),
+                (422, curto, signed_headers(curto, f"{path}-1")),
                 (422, curto, signed_headers(curto, None, agora - i)),
                 (422, grande, signed_headers(grande, f"{path}-2")),
                 (401, curto, {}),
@@ -89,6 +89,14 @@ def test_corpo_nao_aparece_no_registro_nem_no_disco():
             body = json.dumps(semana).encode()
             status, answer = post(port, ROUTES["week"], body, signed_headers(body, rid))
             assert status == 200 and (b'"status":"ok"' in answer) == (pages == 7)
+            assert frase not in answer
+        wod = example("wod")
+        wod["wod"]["title"] = frase.decode()
+        for expected, rid in ((2, "wod-ok"), (3, "wod-reprovado")):
+            wod["expected"]["links"], wod["request_id"] = expected, rid
+            body = json.dumps(wod).encode()
+            status, answer = post(port, ROUTES["wod"], body, signed_headers(body, rid))
+            assert status == 200 and (b'"status":"ok"' in answer) == (expected == 2)
             assert frase not in answer
         no_disco = files_with(frase, since)
     finally:

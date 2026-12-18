@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "request_id": "0192f0c8-7a10-7f3e-9c11-5d2a4b6c7e02",
+  "kind": "wod",
+  "locale": "pt-BR",
+  "file_name": "WOD_Treino_Exemplo.pdf",
+  "expected": { "pages": 1, "links": 2 },
+  "theme": { "team_name": "Equipe Exemplo", "accent_hex": "#1F6FEB" },
+  "video_base_url": "https://www.youtube.com/results?search_query=",
+  "wod": {
+    "title": "Treino Exemplo",
+    "format_badge": "AMRAP 12",
+    "time_cap": "Cap 15 min",
+    "modality": "Trio",
+    "blocks": [
+      {
+        "name": "Condicionamento",
+        "description": null,
+        "rows": [
+          { "name": "Wall Ball", "scheme": "21 reps", "video_query": "wall ball execucao", "kind": "reps", "scaled": "Escalada: Wall Ball 6 kg" },
+          { "name": "Remo", "scheme": "21 cal", "video_query": "remo ergometro execucao", "kind": "cond", "scaled": null },
+          { "name": "Corrida no lugar", "scheme": "21 reps", "video_query": null, "kind": "reps", "scaled": null }
+        ]
+      }
+    ],
+    "footer_split": "7 por atleta"
+  }
+}
