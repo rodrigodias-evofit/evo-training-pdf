@@ -1,8 +1,9 @@
 """Busca de recursos sem rede (RF-7.6): só `data:` e arquivos dentro de `assets/`."""
+from collections.abc import Mapping
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from weasyprint.urls import URLFetcher
+from weasyprint.urls import URLFetcher, URLFetcherResponse
 
 ASSETS = (Path(__file__).resolve().parents[2] / "assets").resolve()
 
@@ -17,7 +18,7 @@ class SafeFetcher(URLFetcher):
     def __init__(self) -> None:
         super().__init__(allowed_protocols={"data", "file"}, allow_redirects=False)
 
-    def fetch(self, url, headers=None):
+    def fetch(self, url: str, headers: Mapping[str, str] | None = None) -> URLFetcherResponse:
         if url.startswith("data:"):
             return super().fetch(url, headers)
         if url.startswith("file:///"):

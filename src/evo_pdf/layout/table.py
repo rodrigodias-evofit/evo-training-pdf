@@ -2,7 +2,7 @@
 from math import ceil
 
 from ..escape import esc
-from ..schemas import PageInfo, WeekPayload
+from ..schemas import PageInfo, ReferencePage, WeekPayload
 from ..theme import ThemeResult
 from .common import heading
 
@@ -14,7 +14,7 @@ TABLE_W_MM, TABLE_H_MM = 268.0, 145.0
 CHAR_EM = 0.52  # largura média de uma letra do Barlow
 
 
-def _size(page) -> tuple[float, bool]:
+def _size(page: ReferencePage) -> tuple[float, bool]:
     """A maior letra em que a tabela cabe, por estimativa. Quem confirma que coube é a QA, com a medida real."""
     for size, padding, line in SIZES:
         em = size * PT_TO_MM

@@ -17,9 +17,17 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_boundaries.py
+      - run: python3 scripts/check_supply_chain.py
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24.24.0 }
       - run: node scripts/scan-secrets.mjs --self-test && node scripts/scan-secrets.mjs
       - run: docker build --target test -t evo-training-pdf:test .
-      - run: docker run --rm --network none -m 768m evo-training-pdf:test
+      - name: Testes sem rede, com segredo sorteado (a imagem não guarda segredo)
+        run: |
+          PDF_SHARED_SECRET="$(openssl rand -hex 32)"; export PDF_SHARED_SECRET
+          docker run --rm --network none -m 768m -e PDF_SHARED_SECRET evo-training-pdf:test
+      - name: Auditoria de dependências (fora do contêiner de teste)
+        run: |
+          docker run --rm --network none evo-training-pdf:test uv export --frozen --all-groups --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          pipx run --spec pip-audit==2.10.1 pip-audit --requirement "$RUNNER_TEMP/requirements.txt" --require-hashes --disable-pip --progress-spinner off
       - run: docker build --target runtime -t evo-training-pdf:dev .

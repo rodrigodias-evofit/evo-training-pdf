@@ -103,5 +103,6 @@ def test_corpo_nao_aparece_no_registro_nem_no_disco():
         process.terminate()
         output, _ = process.communicate(timeout=20)
     assert b"POST /v1/render/week" in output  # prova que a saída foi capturada
+    assert b"evo_pdf: weasyprint 70.0" in output  # a versão fica no log de partida, não no /healthz
     assert frase not in output
     assert no_disco == []

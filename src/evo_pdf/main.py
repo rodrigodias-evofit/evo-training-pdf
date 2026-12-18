@@ -1,7 +1,8 @@
 import hashlib
 import logging
 import os
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 
 import weasyprint
 from fastapi import FastAPI, Request
@@ -18,14 +19,23 @@ SECRET = os.environ.get("PDF_SHARED_SECRET", "").encode()
 if len(SECRET) < 32:
     raise RuntimeError("PDF_SHARED_SECRET precisa de pelo menos 32 bytes")
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    # A versão do WeasyPrint vai para o log de partida (o mesmo do uvicorn), nunca para uma resposta HTTP.
+    logging.getLogger("uvicorn.error").info("evo_pdf: weasyprint %s", weasyprint.__version__)
+    yield
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=_lifespan)
 _cache = ReplayCache()
 MAX_BODY = 1_000_000
 
 
 @app.get("/healthz")
-def healthz():
-    return {"ok": True, "weasyprint": weasyprint.__version__}
+def healthz() -> dict[str, bool]:
+    """Teste de vida. Não diz versão nem dependência: quem chama não precisa saber o que roda aqui."""
+    return {"ok": True}
 
 
 async def _read_body(request: Request) -> tuple[bytes | None, str]:
@@ -86,10 +96,10 @@ async def _render(request: Request, model: type[WeekPayload] | type[WodPayload],
 
 
 @app.post("/v1/render/week")
-async def render_week(request: Request):
+async def render_week(request: Request) -> JSONResponse:
     return await _render(request, WeekPayload, render.run_week, "da semana")
 
 
 @app.post("/v1/render/wod")
-async def render_wod(request: Request):
+async def render_wod(request: Request) -> JSONResponse:
     return await _render(request, WodPayload, render.run_wod, "do WOD")

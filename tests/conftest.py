@@ -18,6 +18,11 @@ EXAMPLES = Path(__file__).resolve().parents[1] / "contract" / "examples"
 ROUTES = {"week": "/v1/render/week", "wod": "/v1/render/wod"}
 
 
+def sign(secret: bytes, timestamp: int, body: bytes) -> str:
+    """Espelho do cliente da API: assina o corpo inteiro. O serviço só confere (`evo_pdf.auth.verify`)."""
+    return sign_digest(secret, timestamp, hashlib.sha256(body).hexdigest())
+
+
 def signed_headers(body: bytes, request_id: str | None = "pedido-1", ts: int | None = None) -> dict[str, str]:
     """Assina com o segredo do ambiente de teste, como a API faz."""
     ts = int(time.time()) if ts is None else ts

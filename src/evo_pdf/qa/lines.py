@@ -1,8 +1,12 @@
 """Linhas de exercício por página de dia ou de WOD. O aquecimento não conta: `PageInfo.rows` já o exclui."""
+from collections.abc import Iterable
+
+from ..schemas import PageInfo
+
 MAX_WARN, MAX_FAIL = 12, 13
 
 
-def count(infos) -> list[dict]:
+def count(infos: Iterable[PageInfo]) -> list[dict]:
     return [{"page": i, "rows": info.rows} for i, info in enumerate(infos, start=1) if info.kind in ("day", "wod")]
 
 

@@ -10,17 +10,26 @@ if [ "${1:-}" = "--e2e-payload" ]; then
   api_out="${E2E_API_OUT:-$(cd .. && pwd)/$(basename "$PWD" | sed 's/evo-training-pdf/evo-training-api/')/test/e2e/out}"
   [ -f "$api_out/week-payload.json" ] || { echo "sem $api_out/week-payload.json: rode antes a pilha e o teste de ciclo da API"; exit 1; }
   heavy docker build --target test -t "$IMAGE:test" .
-  heavy docker run --rm --network none -m 768m -e E2E_REQUIRE_PAYLOAD=1 \
+  PDF_SHARED_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"; export PDF_SHARED_SECRET
+  heavy docker run --rm --network none -m 768m -e PDF_SHARED_SECRET -e E2E_REQUIRE_PAYLOAD=1 \
     -v "$api_out/week-payload.json:/payload/week-payload.json:ro" "$IMAGE:test" \
     python -m pytest -q /app/tests/e2e/test_api_payload.py
   echo "verificar --e2e-payload: ok"
   exit 0
 fi
 python3 scripts/check_boundaries.py
+python3 scripts/check_supply_chain.py
 node scripts/scan-secrets.mjs --self-test
 node scripts/scan-secrets.mjs
 heavy docker build --target test -t "$IMAGE:test" .
-heavy docker run --rm --network none -m 768m "$IMAGE:test"
+# A imagem não guarda segredo: cada execução sorteia um e o passa ao contêiner de teste, que roda sem rede.
+PDF_SHARED_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"; export PDF_SHARED_SECRET
+heavy docker run --rm --network none -m 768m -e PDF_SHARED_SECRET "$IMAGE:test"
+# Auditoria de dependências. O uv da imagem lista os pacotes travados (sem rede); o pip-audit consulta a base
+# pública de vulnerabilidades fora do contêiner. Qualquer vulnerabilidade conhecida reprova.
+requirements="$(mktemp)"; trap 'rm -f "$requirements"' EXIT
+heavy docker run --rm --network none "$IMAGE:test" uv export --frozen --all-groups --no-emit-project --format requirements-txt > "$requirements"
+uvx --from pip-audit==2.10.1 pip-audit --requirement "$requirements" --require-hashes --disable-pip --progress-spinner off
 heavy docker build --target runtime -t "$IMAGE:dev" .
 ../.squad/verificar-nomes.sh . | tail -1 | grep -q LIMPO
 echo "verificar: ok"

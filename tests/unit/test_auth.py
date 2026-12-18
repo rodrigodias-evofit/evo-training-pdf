@@ -2,9 +2,9 @@ import hashlib
 import time
 
 import pytest
-from conftest import ROUTES, signed_headers
+from conftest import ROUTES, sign, signed_headers
 
-from evo_pdf.auth import ReplayCache, SignatureError, sign, verify
+from evo_pdf.auth import ReplayCache, SignatureError, verify
 from evo_pdf.main import MAX_BODY
 
 SECRET = b"segredo-ficticio-de-teste-com-32-bytes"

@@ -3,7 +3,7 @@
 Todo modelo recusa campo desconhecido. Não existe campo para dado de saúde.
 """
 from dataclasses import dataclass
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -86,7 +86,7 @@ class ReferencePage(Strict):
     rows: list[Annotated[list[Annotated[str, Field(max_length=80)]], Field(max_length=5)]] = Field(max_length=30)
 
     @model_validator(mode="after")
-    def _rows_match_columns(self):
+    def _rows_match_columns(self) -> Self:
         if any(len(row) != len(self.columns) for row in self.rows):
             raise ValueError("cada linha precisa ter uma célula por coluna")
         return self
