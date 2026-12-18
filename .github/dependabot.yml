@@ -29,3 +29,7 @@ updates:
     open-pull-requests-limit: 2
     cooldown:
       default-days: 3
+    # Python fica na linha 3.13: troca de versão menor ou maior do Python é decisão de projeto, não atualização automática.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
