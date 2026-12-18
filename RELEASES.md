@@ -1,5 +1,14 @@
 # Versões
 
+## v0.6.0 | 18/12/2026 | Sprint 5, PDF do WOD
+
+**Entrou**
+- PDF do WOD: esquema próprio, sem nome, resultado nem observações.
+
+**Testes:** verificação completa do GitHub e o teste real do sprint 5, com o serviço em contêiner.
+
+**Como voltar:** Coloque a imagem da v0.5.0.
+
 ## v0.5.0 | 17/12/2026 | Sprint 4, PDF da semana e treino sem internet
 
 **Entrou**
