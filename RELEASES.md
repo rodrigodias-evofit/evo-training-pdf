@@ -1,5 +1,15 @@
 # Versões
 
+## v0.7.1 | 18/12/2026 | Correções da auditoria de segurança
+
+**Entrou**
+- A imagem não leva mais segredo de teste. O servidor não manda o cabeçalho `Server`, e `/healthz` responde só `{"ok":true}`.
+- A imagem é fixada por digest e tem HEALTHCHECK. O CI roda `pip-audit`.
+
+**Testes:** a verificação completa passou, com a imagem Docker.
+
+**Como voltar:** coloque a imagem da v0.7.0.
+
 ## v0.7.0 | 18/12/2026 | Sprint 6, desempenho e rede
 
 **Entrou**
