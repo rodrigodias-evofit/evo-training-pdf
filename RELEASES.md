@@ -1,5 +1,14 @@
 # Versões
 
+## v0.5.0 | 17/12/2026 | Sprint 4, PDF da semana e treino sem internet
+
+**Entrou**
+- A API passou a pedir o PDF da semana. O teste de ponta a ponta confere a carga que a API envia.
+
+**Testes:** verificação completa do GitHub e o modo `scripts/verificar --e2e-payload`.
+
+**Como voltar:** Coloque a imagem da v0.4.0.
+
 ## v0.4.0 | 17/12/2026 | Sprint 3, semana do aluno, IA, revisão e aprovação
 
 **Entrou**
