@@ -8,7 +8,7 @@ As duas rotas devolvem o PDF com o relatório de QA, ou `qa_failed` sem PDF. O P
 
 | Rota | Resposta |
 |---|---|
-| `GET /healthz` | `200` com `{"ok":true,"weasyprint":"70.0"}` |
+| `GET /healthz` | `200` com `{"ok":true}` (a versão do WeasyPrint fica só no log de partida) |
 | `POST /v1/render/week` | `200` com `status` `ok` ou `qa_failed`. Recusas, nesta ordem: `401 SIGNATURE_INVALID`, `422 PAYLOAD_TOO_LARGE`, `422 REQUEST_ID_REQUIRED`, `422 INVALID_PAYLOAD`, `503 BUSY` (com `Retry-After`) e `500 RENDER_FAILED` |
 | `POST /v1/render/wod` | As mesmas respostas da semana. As duas rotas dividem a mesma fila |
 
@@ -26,7 +26,7 @@ Um pedido sem assinatura válida recebe sempre `401`, qualquer que seja o outro 
 
 ## Testes
 
-O Mac não tem a biblioteca Pango. Por isso os testes rodam no contêiner, sem rede.
+O Mac não tem a biblioteca Pango. Por isso os testes rodam no contêiner, sem rede. A imagem de teste não guarda segredo: o `scripts/verificar` sorteia um `PDF_SHARED_SECRET` e o passa com `docker run -e`. Depois dos testes, o mesmo script audita as dependências travadas com o `pip-audit`, fora do contêiner.
 
 ```
 scripts/verificar    # sem `heavy` por fora: cada passo pesado já usa a fila
