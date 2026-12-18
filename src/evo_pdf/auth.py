@@ -30,12 +30,9 @@ class ReplayCache:
 
 
 def sign_digest(secret: bytes, timestamp: int, body_sha256: str) -> str:
+    """Assinatura esperada. Quem assina de verdade é a API; os testes usam `tests/conftest.py:sign`."""
     mac = hmac.new(secret, f"{timestamp}.{body_sha256}".encode(), hashlib.sha256).hexdigest()
     return f"v1={mac}"
-
-
-def sign(secret: bytes, timestamp: int, body: bytes) -> str:
-    return sign_digest(secret, timestamp, hashlib.sha256(body).hexdigest())
 
 
 def verify(secret: bytes, timestamp_header: str | None, signature_header: str | None,
