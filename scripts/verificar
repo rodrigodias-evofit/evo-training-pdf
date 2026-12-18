@@ -4,6 +4,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Numa cópia de trabalho, use outro nome para não trocar a imagem do ramo principal.
 IMAGE="${EVO_PDF_IMAGE:-evo-training-pdf}"
+# HIST-ET-020: --e2e-payload desenha, no contêiner sem rede, o corpo real que a API mandou na pilha de ponta a ponta.
+# Só o arquivo week-payload.json entra, somente leitura (o resto de test/e2e/out da API fica de fora).
+if [ "${1:-}" = "--e2e-payload" ]; then
+  api_out="${E2E_API_OUT:-$(cd .. && pwd)/$(basename "$PWD" | sed 's/evo-training-pdf/evo-training-api/')/test/e2e/out}"
+  [ -f "$api_out/week-payload.json" ] || { echo "sem $api_out/week-payload.json: rode antes a pilha e o teste de ciclo da API"; exit 1; }
+  heavy docker build --target test -t "$IMAGE:test" .
+  heavy docker run --rm --network none -m 768m -e E2E_REQUIRE_PAYLOAD=1 \
+    -v "$api_out/week-payload.json:/payload/week-payload.json:ro" "$IMAGE:test" \
+    python -m pytest -q /app/tests/e2e/test_api_payload.py
+  echo "verificar --e2e-payload: ok"
+  exit 0
+fi
 python3 scripts/check_boundaries.py
 heavy docker build --target test -t "$IMAGE:test" .
 heavy docker run --rm --network none -m 768m "$IMAGE:test"
