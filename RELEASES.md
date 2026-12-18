@@ -1,5 +1,13 @@
 # Versões
 
+## v0.8.0 | 18/12/2026 | Rede interna
+
+**Entrou**
+- O serviço de PDF roda numa rede Docker interna. A API chega nele, mas ele não sai para a internet (ensaio em `evo-training-api/docs/rede-pdf.md`).
+- Os agentes de código não leem os arquivos de segredo.
+
+**Como voltar:** coloque a imagem da v0.7.1.
+
 ## v0.7.1 | 18/12/2026 | Correções da auditoria de segurança
 
 **Entrou**
