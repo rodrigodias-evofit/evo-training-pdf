@@ -38,4 +38,10 @@ def build(payload: WeekPayload, theme: ThemeResult, day: Day, page: DayPage,
         rows=sum(len(block.rows) for block in page.blocks if not block.warmup),
         video_rows=sum(1 for block in page.blocks for row in block.rows if row.video_query),
     )
+    # Nos dias curtos, destaque a carga e dê mais espaço aos links sem apertar os dias cheios.
+    rows = [row for block in page.blocks for row in block.rows]
+    if (len(page.blocks) <= 3 and len(rows) <= 6
+            and all(not b.description and len(b.name) + len(b.tag) <= 60 for b in page.blocks)
+            and all(not r.cond and len(r.name) + len(r.label or "") <= 40 and len(r.scheme or "") <= 40 for r in rows)):
+        blocks = f'<div class="short-day">{blocks}</div>'
     return heading(kicker, day.title) + blocks + note, info

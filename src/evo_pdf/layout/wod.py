@@ -29,13 +29,13 @@ RULES = f"""
 .chip{{display:inline-block;border:1px solid var(--muted);border-radius:2mm;padding:.1em .6em;margin:.45em 0 0 .5em;font-weight:600}}
 .wod .bloco{{margin-bottom:.7em}}
 .wod .tbl th,.wod .tbl td{{box-sizing:border-box;padding:var(--row) var(--side)}}
-.wod .tbl th{{padding-top:.35em;padding-bottom:.35em;text-align:left;vertical-align:bottom;font-family:'Oswald';font-weight:600;color:var(--txt);border-bottom:.4mm solid var(--accent)}}
+.wod .tbl th{{padding-top:.35em;padding-bottom:.35em;text-align:left;vertical-align:bottom;font-family:'Oswald';font-weight:600;color:var(--green-dark);background:var(--tint-green);border-bottom:.4mm solid var(--green)}}
 .wod .tbl tbody tr:first-child td{{border-top:0}}
 .wod .tbl .c-sc{{border-left:1px solid var(--line)}}
 /* Um link partido em duas linhas vira dois links no PDF. */
 .wod .btn{{font-size:.9em;white-space:nowrap}}
 .wod .mv{{font-weight:500}}
-.wod .rx{{font-weight:600}}
+.wod .rx{{font-weight:600;color:var(--blue)}}
 .wod .none{{color:var(--muted)}}
 .wod .desc{{padding:0;font-size:.9em}}
 .wod .split{{font-size:1em;color:var(--txt);margin-bottom:0}}

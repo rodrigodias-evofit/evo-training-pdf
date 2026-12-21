@@ -1,7 +1,4 @@
-"""Página de acompanhamento, para escrever à mão. As colunas são fixas e nenhuma pede dado de saúde.
-
-A área de escrita é clara: caneta não aparece no fundo escuro do resto do documento.
-"""
+"""Página de acompanhamento, para escrever à mão. As colunas são fixas e nenhuma pede dado de saúde."""
 from ..escape import esc
 from ..schemas import PageInfo, WeekPayload
 from ..theme import ThemeResult

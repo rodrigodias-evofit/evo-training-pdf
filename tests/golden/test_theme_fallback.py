@@ -40,20 +40,27 @@ def test_aviso_de_cor_nao_esconde_uma_reprovacao(client):
     assert {p["code"] for p in result["qa"]["problems"]} == {"THEME_FALLBACK", "PAGE_COUNT_MISMATCH"}
 
 
-@pytest.mark.parametrize("accent, text", [("#1F6FEB", "white"), ("#F4C20A", "black"), ("#000000", "white")])
-def test_texto_sobre_o_acento_e_fundo_da_pagina(accent, text):
-    variables = root_variables(accent)
-    assert variables["--on-accent"] == text
-    assert variables["--ink"] == "#101012"
+@pytest.mark.parametrize("accent", ["#1F6FEB", "#F4C20A", "#000000", None])
+def test_paleta_ginga_preserva_a_identidade_da_equipe_no_cabecalho(accent):
+    colors = root_variables(accent)
+    assert colors["--masthead"] == "#101012"
+    assert colors["--team"] == evaluate_theme(accent).accent_hex
+    assert (colors["--paper"], colors["--txt"], colors["--panel"]) == ("#F4F6F1", "#10140F", "#FFFFFF")
+    assert (colors["--green"], colors["--yellow"], colors["--blue"]) == ("#0E7A46", "#FFC818", "#1D4FD7")
     rules = css.stylesheet(evaluate_theme(accent))
-    for selector in (".pill{", ".cover{"):
-        rule = rules.split(f"\n{selector}")[1].split("}")[0]
-        assert "background:var(--accent)" in rule and "color:var(--on-accent)" in rule
+    assert rules.count("var(--team)") == 1
+    for selector, color in ((".team:before", "team"), (".btn", "blue"), (".c-mid .pill", "blue"),
+                            (".dot", "green"), (".cover-k", "yellow")):
+        assert f"var(--{color})" in rules.split(f"\n{selector}{{")[1].split("}")[0]
 
 
-@pytest.mark.parametrize("accent, text", [("#1F6FEB", "var(--txt)"), ("#2E7D32", "var(--txt)"), ("#F4C20A", "var(--accent)")])
-def test_texto_pequeno_so_usa_a_cor_da_equipe_quando_ela_e_legivel(accent, text):
-    assert root_variables(accent)["--accent-text"] == text
+def test_contraste_do_texto_no_tema_ginga():
+    from evo_pdf.theme import luminance
+
+    for text, bg in (("txt", "paper"), ("muted", "paper"), ("green-dark", "tint-green"),
+                     ("blue", "panel"), ("blue", "tint-blue"), ("panel", "green"), ("yellow", "txt")):
+        a, b = sorted(luminance(css.GINGA[name]) for name in (text, bg))
+        assert (b + 0.05) / (a + 0.05) >= 4.5, (text, bg)
 
 
 def test_cor_da_equipe_entra_no_html_so_pela_variavel():

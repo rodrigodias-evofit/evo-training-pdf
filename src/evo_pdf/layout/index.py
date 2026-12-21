@@ -21,6 +21,8 @@ def build(payload: WeekPayload, theme: ThemeResult) -> tuple[str, PageInfo]:
     left = sum(len(day.label) + len(day.title) for day in payload.days)
     right = len(page.summary) + sum(len(c.title) + len(c.text) for c in page.cards) + sum(map(len, page.changes))
     dense = " dense" if left > DENSE_LEFT or right > DENSE_RIGHT else ""
+    if left <= 180 and right <= 280 and len(page.cards) <= 2:
+        dense = " short-index"
     html = (
         f'<div class="note body cols{dense}">'
         f'<div class="col-l">{heading(None, "Índice")}{days}</div>'

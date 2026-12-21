@@ -16,6 +16,8 @@ CHAR_EM = 0.52  # largura média de uma letra do Barlow
 
 def _size(page: ReferencePage) -> tuple[float, bool]:
     """A maior letra em que a tabela cabe, por estimativa. Quem confirma que coube é a QA, com a medida real."""
+    if len(page.rows) <= 6 and len(page.columns) <= 3 and all(len(cell) <= 32 for row in page.rows for cell in row):
+        return 13.0, False
     for size, padding, line in SIZES:
         em = size * PT_TO_MM
         chars = (TABLE_W_MM / len(page.columns) - 1.8 * em) / (CHAR_EM * em)

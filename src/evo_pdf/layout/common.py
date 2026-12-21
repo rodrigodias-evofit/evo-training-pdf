@@ -17,8 +17,8 @@ def heading(kicker: str | None, title: str) -> str:
     return f'<div class="sec">{top}<h2{size}>{esc(title)}</h2><div class="rule"></div></div>'
 
 
-def footer(team_name: str, number: int) -> str:
-    return f'<div class="foot"><span>{esc(team_name)}</span><span>Página {number}</span></div>'
+def footer(title: str, number: int, total: int) -> str:
+    return f'<div class="foot"><span>{esc(title)}</span><span>Página {number} / {total}</span></div>'
 
 
 def document(title: str, team_name: str, theme: ThemeResult, pages: list[str], rules: str = "") -> str:
@@ -27,7 +27,8 @@ def document(title: str, team_name: str, theme: ThemeResult, pages: list[str], r
     `rules` é o CSS próprio de um tipo de documento. Ele vem do código, nunca do pedido.
     """
     sheets = "".join(
-        f'<section class="sheet"><div class="topbar"></div>{footer(team_name, n)}{page}</section>'
+        '<section class="sheet"><div class="topbar"><span class="brand">EVO-TRAINING</span>'
+        f'<span class="team">{esc(team_name)}</span></div>{footer(title if n > 1 else '', n, len(pages))}{page}</section>'
         for n, page in enumerate(pages, start=1)
     )
     return (f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>{esc(title)}</title>'
