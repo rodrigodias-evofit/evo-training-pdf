@@ -17,8 +17,11 @@ if [ "${1:-}" = "--e2e-payload" ]; then
   echo "verificar --e2e-payload: ok"
   exit 0
 fi
-python3 scripts/check_boundaries.py
-python3 scripts/check_supply_chain.py
+# As checagens leem o código com o Python do projeto (3.13): o python3 do sistema pode ser antigo e não entender a sintaxe nova.
+PY=python3
+if command -v uv >/dev/null 2>&1; then PY="uv run --no-project --python 3.13 python"; fi
+$PY scripts/check_boundaries.py
+$PY scripts/check_supply_chain.py
 node scripts/scan-secrets.mjs --self-test
 node scripts/scan-secrets.mjs
 heavy docker build --target test -t "$IMAGE:test" .
